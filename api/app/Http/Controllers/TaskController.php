@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\Task\StoreRequest;
+use App\Http\Requests\Task\UpdateRequest;
+use App\Models\Task;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\JsonResponse;
+
+class TaskController extends Controller
+{
+    public function index(): JsonResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        $tasks = $user->tasks()->get();
+
+        return response()->json([
+            'tasks' => $tasks
+        ]);
+    }
+
+    public function store(StoreRequest $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        $task = $user->tasks()->create([
+            'title' => $request->title,
+        ]);
+
+        return response()->json([
+            'message' => 'タスクを追加しました。',
+        ]);
+    }
+
+    public function update(UpdateRequest $request, Task $task): JsonResponse
+    {
+        $task->update([
+            'title' => $request->title,
+        ]);
+
+        return response()->json([
+            'message' => 'タスクを更新しました。'
+        ]);
+    }
+
+    public function toggle(Task $task): JsonResponse
+    {
+        $task->update([
+            'completed' => !$task->completed
+        ]);
+
+        return response()->json([
+            'message' => 'タスクを更新しました。'
+        ]);
+    }
+
+    public function destroy(Task $task): JsonResponse
+    {
+        $task->delete();
+
+        return response()->json([
+            'message' => 'タスクを削除しました。'
+        ]);
+    }
+}

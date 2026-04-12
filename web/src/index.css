@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+    /* フォントの設定 */
+    --font-sans: "Lexend", "Inter", sans-serif;
+
+    /* カラー設定 */
+    --color-primary: #40bdbc;
+    --color-secondary: #f4f9ff;
+    --color-error: #f10408;
+    --color-foreground: #3c405b;
+}
+
+@layer base {
+    body {
+        @apply text-foreground font-sans antialiased;
+    }
+}
