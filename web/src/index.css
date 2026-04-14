@@ -14,5 +14,10 @@
 @layer base {
     body {
         @apply text-foreground font-sans antialiased;
+
+        max-width: 420px;
+        min-height: 100vh;
+        padding: 20px 30px 102px;
+        margin: 0 auto;
     }
 }
