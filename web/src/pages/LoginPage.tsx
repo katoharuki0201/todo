@@ -1,10 +1,28 @@
-import { Link } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { Link, useNavigate } from "react-router-dom";
 import { MoveLeft } from "lucide-react";
 import Header from "../components/elements/Header";
 import FormField from "../components/common/FormField";
 import Button from "../components/common/Button";
+import { useAuthStore } from "../stores/authStore";
+import api from "../lib/axios";
+
+type LoginInput = {
+    email: string;
+    password: string;
+};
 
 function LoginPage() {
+    const { register, handleSubmit } = useForm<LoginInput>();
+    const login = useAuthStore((state) => state.login);
+    const navigate = useNavigate();
+
+    const onSubmit = async (data: LoginInput) => {
+        const response = await api.post("/auth/login", data);
+        login(response.data.user, response.data.token);
+        navigate("/home");
+    };
+
     return (
         <div className="flex flex-col gap-8">
             <Header
@@ -14,26 +32,31 @@ function LoginPage() {
                     children: <MoveLeft strokeWidth={2.4} />,
                 }}
             />
-            <form className="flex flex-col gap-8">
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="flex flex-col gap-8"
+            >
                 <div className="flex flex-col gap-4">
                     <FormField
                         label="メールアドレス"
                         id="email"
                         type="email"
-                        name="email"
                         autoComplete="email"
                         placeholder="test@example.com"
+                        required
+                        {...register("email")}
                     />
                     <FormField
                         label="パスワード"
                         id="password"
                         type="password"
-                        name="password"
                         autoComplete="current-password"
                         placeholder="password123"
+                        required
+                        {...register("password")}
                     />
                 </div>
-                <Button type="submit">ログイン</Button>
+                <Button type="submit">ログイン</Button>
             </form>
 
             <div className="flex items-center gap-4 font-bold">
