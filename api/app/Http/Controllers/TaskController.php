@@ -37,6 +37,12 @@ class TaskController extends Controller
 
     public function update(UpdateRequest $request, Task $task): JsonResponse
     {
+        if ($task->title === $request->title) {
+            return response()->json([
+                'message' => '変更内容が現在の値と同じです。'
+            ], 422);
+        }
+
         $task->update([
             'title' => $request->title,
         ]);
