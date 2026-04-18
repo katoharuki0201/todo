@@ -5,22 +5,21 @@ import Header from "../components/elements/Header";
 import FormField from "../components/common/FormField";
 import Button from "../components/common/Button";
 import { useAuthStore } from "../stores/authStore";
-import api from "../lib/axios";
-
-type LoginInput = {
-    email: string;
-    password: string;
-};
+import { useLogin, type LoginRequest } from "../api/auth/login";
 
 function LoginPage() {
-    const { register, handleSubmit } = useForm<LoginInput>();
-    const login = useAuthStore((state) => state.login);
+    const { register, handleSubmit } = useForm<LoginRequest>();
+    const { mutate: login, isPending, isError } = useLogin();
+    const setAuth = useAuthStore((state) => state.login);
     const navigate = useNavigate();
 
-    const onSubmit = async (data: LoginInput) => {
-        const response = await api.post("/auth/login", data);
-        login(response.data.user, response.data.token);
-        navigate("/home");
+    const onSubmit = (data: LoginRequest) => {
+        login(data, {
+            onSuccess: (response) => {
+                setAuth(response.user, response.token);
+                navigate("/home");
+            },
+        });
     };
 
     return (
@@ -43,7 +42,6 @@ function LoginPage() {
                         type="email"
                         autoComplete="email"
                         placeholder="test@example.com"
-                        required
                         {...register("email")}
                     />
                     <FormField
@@ -52,12 +50,19 @@ function LoginPage() {
                         type="password"
                         autoComplete="current-password"
                         placeholder="password123"
-                        required
                         {...register("password")}
                     />
                 </div>
-                <Button type="submit">ログイン</Button>
+                <Button type="submit" disabled={isPending}>
+                    {isPending ? "ログイン中..." : "ログイン"}
+                </Button>
             </form>
+
+            {isError && (
+                <p className="text-error text-sm font-bold">
+                    メールアドレスまたはパスワードが正しくありません
+                </p>
+            )}
 
             <div className="flex items-center gap-4 font-bold">
                 <div className="bg-foreground h-0.5 flex-1"></div>
@@ -67,7 +72,7 @@ function LoginPage() {
 
             <Link
                 to="/signup"
-                className="text-center text-[14px] font-bold underline transition-all duration-200 hover:opacity-70"
+                className="text-center text-sm font-bold underline transition-all duration-200 hover:opacity-70"
             >
                 アカウントが未登録の方はこちら
             </Link>
