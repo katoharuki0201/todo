@@ -144,7 +144,7 @@ function AccountPage() {
                 </div>
                 <Button
                     type="button"
-                    variant="logout"
+                    variant="destructive"
                     onClick={onLogout}
                     disabled={isLoading || isUpdating || isLoggingOut}
                 >

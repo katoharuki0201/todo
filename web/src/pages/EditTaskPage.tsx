@@ -6,6 +6,7 @@ import Header from "../components/elements/Header";
 import FormField from "../components/common/FormField";
 import Button from "../components/common/Button";
 import { useTasks } from "../api/tasks";
+import { useDeleteTask } from "../api/tasks/delete";
 import { useUpdateTask } from "../api/tasks/update";
 
 type EditTaskFormValues = {
@@ -21,6 +22,11 @@ function EditTaskPage() {
         isPending: isUpdating,
         error: updateError,
     } = useUpdateTask();
+    const {
+        mutate: deleteTask,
+        isPending: isDeleting,
+        error: deleteError,
+    } = useDeleteTask();
     const { register, handleSubmit, reset } = useForm<EditTaskFormValues>({
         defaultValues: {
             title: "",
@@ -55,6 +61,14 @@ function EditTaskPage() {
 
     const onCancel = () => {
         navigate("/home");
+    };
+
+    const onDelete = () => {
+        deleteTask(id, {
+            onSuccess: () => {
+                navigate("/home");
+            },
+        });
     };
 
     return (
@@ -107,11 +121,24 @@ function EditTaskPage() {
                             type="button"
                             variant="cancel"
                             onClick={onCancel}
-                            disabled={isUpdating}
+                            disabled={isUpdating || isDeleting}
                         >
                             キャンセル
                         </Button>
                     </div>
+                    {deleteError && (
+                        <p className="text-error font-semibold">
+                            {deleteError.message}
+                        </p>
+                    )}
+                    <Button
+                        type="button"
+                        variant="destructive"
+                        onClick={onDelete}
+                        disabled={isUpdating || isDeleting}
+                    >
+                        {isDeleting ? "削除中..." : "削除"}
+                    </Button>
                 </form>
             )}
         </div>

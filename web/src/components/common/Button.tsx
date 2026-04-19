@@ -1,4 +1,4 @@
-type Variant = "primary" | "cancel" | "logout";
+type Variant = "primary" | "cancel" | "destructive";
 
 type Props = {
     variant?: Variant;
@@ -8,7 +8,7 @@ type Props = {
 const variantStyles: Record<Variant, string> = {
     primary: "bg-primary text-white",
     cancel: "bg-secondary text-foreground",
-    logout: "bg-secondary text-error",
+    destructive: "bg-secondary text-error",
 };
 
 function Button({ variant = "primary", children, ...props }: Props) {

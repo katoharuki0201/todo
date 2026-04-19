@@ -29,7 +29,7 @@ function CreateTaskPage() {
             <Header
                 title="Create"
                 left={{
-                    to: "/home",
+                    to: "/tasks/new",
                     children: <TextAlignStart strokeWidth={2.4} />,
                 }}
                 right={{
