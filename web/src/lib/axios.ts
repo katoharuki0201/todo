@@ -15,4 +15,12 @@ api.interceptors.request.use((config) => {
     return config;
 });
 
+api.interceptors.response.use(
+    (response) => response,
+    (error) =>
+        Promise.reject(
+            new Error(error.response?.data?.message ?? error.message),
+        ),
+);
+
 export default api;

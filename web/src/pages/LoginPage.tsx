@@ -9,14 +9,15 @@ import { useLogin, type LoginRequest } from "../api/auth/login";
 
 function LoginPage() {
     const { register, handleSubmit } = useForm<LoginRequest>();
-    const { mutate: login, isPending, isError } = useLogin();
-    const setAuth = useAuthStore((state) => state.login);
+    const login = useAuthStore((state) => state.login);
     const navigate = useNavigate();
 
+    const { mutate, isPending, error } = useLogin();
+
     const onSubmit = (data: LoginRequest) => {
-        login(data, {
+        mutate(data, {
             onSuccess: (response) => {
-                setAuth(response.user, response.token);
+                login(response.user, response.token);
                 navigate("/home");
             },
         });
@@ -53,16 +54,15 @@ function LoginPage() {
                         {...register("password")}
                     />
                 </div>
+                {error && (
+                    <p className="text-error text-sm font-bold">
+                        {error.message}
+                    </p>
+                )}
                 <Button type="submit" disabled={isPending}>
                     {isPending ? "ログイン中..." : "ログイン"}
                 </Button>
             </form>
-
-            {isError && (
-                <p className="text-error text-sm font-bold">
-                    メールアドレスまたはパスワードが正しくありません
-                </p>
-            )}
 
             <div className="flex items-center gap-4 font-bold">
                 <div className="bg-foreground h-0.5 flex-1"></div>

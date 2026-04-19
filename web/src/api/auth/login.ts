@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import api from "../../lib/axios";
+import { type Error } from "../api";
 
 export type LoginRequest = {
     email: string;
@@ -18,10 +19,7 @@ export type LoginResponse = {
 export const useLogin = () => {
     return useMutation<LoginResponse, Error, LoginRequest>({
         mutationFn: async (credentials) => {
-            const response = await api.post<LoginResponse>(
-                "/auth/login",
-                credentials,
-            );
+            const response = await api.post("/auth/login", credentials);
             return response.data;
         },
     });
