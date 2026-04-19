@@ -21,7 +21,7 @@ function FilterPage() {
             <Header
                 title="Filter"
                 left={{
-                    to: "/home",
+                    back: true,
                     children: <MoveLeft strokeWidth={2.4} />,
                 }}
             />

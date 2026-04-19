@@ -62,7 +62,7 @@ function EditTaskPage() {
             <Header
                 title="Todo"
                 left={{
-                    to: "/home",
+                    back: true,
                     children: <MoveLeft strokeWidth={2.4} />,
                 }}
             />

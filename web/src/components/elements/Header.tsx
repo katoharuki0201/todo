@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 type HeaderItem = {
-    to: string;
+    to?: string;
+    back?: boolean;
     children: React.ReactNode;
 };
 
@@ -12,15 +13,27 @@ type HeaderProps = {
 };
 
 function Header({ title, left, right }: HeaderProps) {
+    const navigate = useNavigate();
+
     return (
         <header className="grid grid-cols-[52px_1fr_52px]">
             {left ? (
-                <Link
-                    to={left.to}
-                    className="border-secondary flex h-13 w-13 items-center justify-center rounded-2xl border-3"
-                >
-                    {left.children}
-                </Link>
+                left.back ? (
+                    <button
+                        type="button"
+                        onClick={() => navigate(-1)}
+                        className="border-secondary flex h-13 w-13 items-center justify-center rounded-2xl border-3"
+                    >
+                        {left.children}
+                    </button>
+                ) : (
+                    <Link
+                        to={left.to ?? "/"}
+                        className="border-secondary flex h-13 w-13 items-center justify-center rounded-2xl border-3"
+                    >
+                        {left.children}
+                    </Link>
+                )
             ) : (
                 <div />
             )}
@@ -29,7 +42,7 @@ function Header({ title, left, right }: HeaderProps) {
             </h1>
             {right ? (
                 <Link
-                    to={right.to}
+                    to={right.to ?? "/"}
                     className="border-secondary flex h-13 w-13 items-center justify-center rounded-2xl border-3"
                 >
                     {right.children}
