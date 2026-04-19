@@ -18,10 +18,15 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
     (response) => response,
-    (error) =>
-        Promise.reject(
+    (error) => {
+        if (error.response?.status === 401) {
+            useAuthStore.getState().logout();
+        }
+
+        return Promise.reject(
             new Error(error.response?.data?.message ?? error.message),
-        ),
+        );
+    },
 );
 
 export default api;

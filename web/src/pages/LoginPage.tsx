@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { MoveLeft } from "lucide-react";
 import Header from "../components/elements/Header";
 import FormField from "../components/common/FormField";
@@ -10,9 +10,14 @@ import { useLogin, type LoginRequest } from "../api/auth/login";
 function LoginPage() {
     const { register, handleSubmit } = useForm<LoginRequest>();
     const login = useAuthStore((state) => state.login);
+    const token = useAuthStore((state) => state.token);
     const navigate = useNavigate();
 
     const { mutate, isPending, error } = useLogin();
+
+    if (token) {
+        return <Navigate to="/home" replace />;
+    }
 
     const onSubmit = (data: LoginRequest) => {
         mutate(data, {
