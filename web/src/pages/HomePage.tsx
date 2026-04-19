@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { TextAlignStart, Search } from "lucide-react";
 import Header from "../components/elements/Header";
 import TaskCard from "../components/common/TaskCard";
+import { useTasks } from "../api/tasks";
 
 type TaskProgressBarProps = {
     total: number;
@@ -71,6 +72,10 @@ function TaskProgressBar({ total, completed }: TaskProgressBarProps) {
 }
 
 function HomePage() {
+    const { data, isLoading, error } = useTasks();
+    const tasks = data?.tasks ?? [];
+    const completedTasks = tasks.filter((task) => task.completed).length;
+
     return (
         <div className="flex flex-col gap-8">
             <Header
@@ -85,20 +90,30 @@ function HomePage() {
                 }}
             />
 
-            <TaskProgressBar total={100} completed={5} />
+            <TaskProgressBar total={tasks.length} completed={completedTasks} />
 
             <div className="flex flex-col gap-4">
                 <p className="font-bold">All</p>
-                <ul className="flex flex-col gap-4">
-                    <TaskCard />
-                    <TaskCard />
-                    <TaskCard />
-                    <TaskCard />
-                    <TaskCard />
-                    <TaskCard />
-                    <TaskCard />
-                    <TaskCard />
-                </ul>
+                {isLoading && <p className="font-semibold">読み込み中...</p>}
+                {error && (
+                    <p className="text-error font-semibold">{error.message}</p>
+                )}
+                {!isLoading && !error && tasks.length === 0 && (
+                    <p className="text-center font-semibold">
+                        タスクはまだありません。
+                    </p>
+                )}
+                {!isLoading && !error && tasks.length > 0 && (
+                    <ul className="flex flex-col gap-4">
+                        {tasks.map((task) => (
+                            <TaskCard
+                                key={task.id}
+                                title={task.title}
+                                completed={task.completed}
+                            />
+                        ))}
+                    </ul>
+                )}
             </div>
         </div>
     );
