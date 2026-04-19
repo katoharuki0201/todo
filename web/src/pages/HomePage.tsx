@@ -3,6 +3,7 @@ import { TextAlignStart, Search } from "lucide-react";
 import Header from "../components/elements/Header";
 import TaskCard from "../components/common/TaskCard";
 import { useTasks } from "../api/tasks";
+import { useToggleTask } from "../api/tasks/toggle";
 
 type TaskProgressBarProps = {
     total: number;
@@ -73,6 +74,7 @@ function TaskProgressBar({ total, completed }: TaskProgressBarProps) {
 
 function HomePage() {
     const { data, isLoading, error } = useTasks();
+    const { mutate: toggleTask, isPending: isToggling } = useToggleTask();
     const tasks = data?.tasks ?? [];
     const completedTasks = tasks.filter((task) => task.completed).length;
 
@@ -108,8 +110,11 @@ function HomePage() {
                         {tasks.map((task) => (
                             <TaskCard
                                 key={task.id}
+                                id={task.id}
                                 title={task.title}
                                 completed={task.completed}
+                                onToggle={toggleTask}
+                                disabled={isToggling}
                             />
                         ))}
                     </ul>
