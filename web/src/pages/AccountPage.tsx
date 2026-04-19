@@ -36,6 +36,7 @@ function AccountPage() {
                         name="name"
                         autoComplete="name"
                         placeholder="ユーザー名"
+                        required
                     />
                 </div>
                 <div className="flex flex-col gap-4">

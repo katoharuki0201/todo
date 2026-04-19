@@ -17,7 +17,7 @@ function SignupPage() {
     const onSubmit = (data: SignupRequest) => {
         mutate(data, {
             onSuccess: (response) => {
-                login(response.user, response.token);
+                login(response.token);
                 navigate("/home");
             },
         });

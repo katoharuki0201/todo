@@ -13,7 +13,7 @@ function FormField({ label, id, ...props }: FormFieldProps) {
             <input
                 id={id}
                 {...props}
-                className="border-secondary text-foreground focus:border-primary mt-2 w-full rounded-2xl border-3 px-5 py-3 font-bold transition-all duration-200 outline-none"
+                className="border-secondary text-foreground focus:border-primary disabled:bg-secondary mt-2 w-full rounded-2xl border-3 px-5 py-3 font-bold transition-all duration-200 outline-none"
             />
         </div>
     );
