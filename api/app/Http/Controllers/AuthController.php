@@ -63,4 +63,18 @@ class AuthController extends Controller
             'message' => 'ログアウトしました。'
         ]);
     }
+
+    public function me(): JsonResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        return response()->json([
+            'user' => [
+                'id' => $user->id,
+                'email' => $user->email,
+                'name' => $user->name
+            ]
+        ]);
+    }
 }

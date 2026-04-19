@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Task\StoreRequest;
 use App\Http\Requests\Task\UpdateRequest;
-use App\Models\Task;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
@@ -35,8 +34,12 @@ class TaskController extends Controller
         ]);
     }
 
-    public function update(UpdateRequest $request, Task $task): JsonResponse
+    public function update(UpdateRequest $request, int $id): JsonResponse
     {
+        /** @var User $user */
+        $user = Auth::user();
+        $task = $user->tasks()->findOrFail($id);
+
         if ($task->title === $request->title) {
             return response()->json([
                 'message' => '変更内容が現在の値と同じです。'
@@ -52,8 +55,12 @@ class TaskController extends Controller
         ]);
     }
 
-    public function toggle(Task $task): JsonResponse
+    public function toggle(int $id): JsonResponse
     {
+        /** @var User $user */
+        $user = Auth::user();
+        $task = $user->tasks()->findOrFail($id);
+
         $task->update([
             'completed' => !$task->completed
         ]);
@@ -63,8 +70,12 @@ class TaskController extends Controller
         ]);
     }
 
-    public function destroy(Task $task): JsonResponse
+    public function destroy(int $id): JsonResponse
     {
+        /** @var User $user */
+        $user = Auth::user();
+        $task = $user->tasks()->findOrFail($id);
+
         $task->delete();
 
         return response()->json([

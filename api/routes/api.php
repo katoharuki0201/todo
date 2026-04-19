@@ -11,16 +11,16 @@ Route::prefix('auth')->group(function () {
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
+        Route::get('me', [AuthController::class, 'me']);
     });
 });
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('user', [UserController::class, 'show']);
-    Route::patch('user', [UserController::class, 'update']);
+    Route::patch('user/{id}', [UserController::class, 'update']);
 
     Route::get('tasks', [TaskController::class, 'index']);
     Route::post('tasks', [TaskController::class, 'store']);
-    Route::patch('tasks/{task}', [TaskController::class, 'update']);
-    Route::patch('tasks/{task}/toggle', [TaskController::class, 'toggle']);
-    Route::delete('tasks/{task}', [TaskController::class, 'destroy']);
+    Route::patch('tasks/{id}', [TaskController::class, 'update']);
+    Route::patch('tasks/{id}/toggle', [TaskController::class, 'toggle']);
+    Route::delete('tasks/{id}', [TaskController::class, 'destroy']);
 });

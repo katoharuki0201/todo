@@ -8,24 +8,16 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 class UserController extends Controller
 {
-    public function show(): JsonResponse
+    public function update(UpdateRequest $request, int $id): JsonResponse
     {
         /** @var User $user */
         $user = Auth::user();
 
-        return response()->json([
-            'user' => [
-                'id' => $user->id,
-                'email' => $user->email,
-                'name' => $user->name
-            ]
-        ]);
-    }
-
-    public function update(UpdateRequest $request): JsonResponse
-    {
-        /** @var User $user */
-        $user = Auth::user();
+        if ($user->id !== $id) {
+            return response()->json([
+                'message' => '自身のユーザー情報のみ編集できます。'
+            ], 403);
+        }
 
         if ($user->name === $request->name) {
             return response()->json([
