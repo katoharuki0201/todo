@@ -5,6 +5,7 @@ type TaskCardProps = {
     title?: string;
     completed?: boolean;
     onToggle?: (id: number) => void;
+    onClick?: () => void;
     disabled?: boolean;
 };
 
@@ -13,6 +14,7 @@ function TaskCard({
     title = "タスク1",
     completed = false,
     onToggle,
+    onClick,
     disabled = false,
 }: TaskCardProps) {
     return (
@@ -20,11 +22,14 @@ function TaskCard({
             className={`border-secondary flex items-center gap-3 rounded-2xl border-3 px-5 py-5 transition-all duration-200 outline-none ${
                 completed ? "bg-secondary" : ""
             }`}
+            onClick={onClick}
         >
             <button
                 type="button"
                 disabled={disabled}
-                onClick={() => {
+                onClick={(event) => {
+                    event.stopPropagation();
+
                     if (id === undefined || !onToggle) {
                         return;
                     }
@@ -39,7 +44,11 @@ function TaskCard({
                     <Circle strokeWidth={2.4} className="text-primary" />
                 )}
             </button>
-            <p className={`font-semibold ${completed ? "line-through" : ""}`}>
+            <p
+                className={`font-semibold ${completed ? "line-through" : ""} ${
+                    onClick ? "cursor-pointer" : ""
+                }`}
+            >
                 {title}
             </p>
         </li>

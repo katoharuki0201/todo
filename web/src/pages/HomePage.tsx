@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { TextAlignStart, Search } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/elements/Header";
 import TaskCard from "../components/common/TaskCard";
 import { useTasks } from "../api/tasks";
@@ -73,6 +74,7 @@ function TaskProgressBar({ total, completed }: TaskProgressBarProps) {
 }
 
 function HomePage() {
+    const navigate = useNavigate();
     const { data, isLoading, error } = useTasks();
     const { mutate: toggleTask, isPending: isToggling } = useToggleTask();
     const tasks = data?.tasks ?? [];
@@ -114,6 +116,7 @@ function HomePage() {
                                 title={task.title}
                                 completed={task.completed}
                                 onToggle={toggleTask}
+                                onClick={() => navigate(`/tasks/${task.id}/edit`)}
                                 disabled={isToggling}
                             />
                         ))}

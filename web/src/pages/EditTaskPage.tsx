@@ -1,9 +1,62 @@
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
 import { MoveLeft } from "lucide-react";
+import { useNavigate, useParams } from "react-router-dom";
 import Header from "../components/elements/Header";
 import FormField from "../components/common/FormField";
 import Button from "../components/common/Button";
+import { useTasks } from "../api/tasks";
+import { useUpdateTask } from "../api/tasks/update";
+
+type EditTaskFormValues = {
+    title: string;
+};
 
 function EditTaskPage() {
+    const navigate = useNavigate();
+    const { taskId } = useParams();
+    const { data, isLoading, error } = useTasks();
+    const {
+        mutate: updateTask,
+        isPending: isUpdating,
+        error: updateError,
+    } = useUpdateTask();
+    const { register, handleSubmit, reset } = useForm<EditTaskFormValues>({
+        defaultValues: {
+            title: "",
+        },
+    });
+    const id = Number(taskId);
+    const task = data?.tasks.find((item) => item.id === id);
+
+    useEffect(() => {
+        if (!task) {
+            return;
+        }
+
+        reset({
+            title: task.title,
+        });
+    }, [task, reset]);
+
+    const onSubmit = (formData: EditTaskFormValues) => {
+        updateTask(
+            {
+                id,
+                title: formData.title,
+            },
+            {
+                onSuccess: () => {
+                    navigate("/home");
+                },
+            },
+        );
+    };
+
+    const onCancel = () => {
+        navigate("/home");
+    };
+
     return (
         <div className="flex flex-col gap-8">
             <Header
@@ -14,22 +67,51 @@ function EditTaskPage() {
                 }}
             />
 
-            <form className="flex flex-col gap-8">
-                <FormField
-                    label="タイトル"
-                    id="title"
-                    type="text"
-                    name="title"
-                    placeholder="例: 買い物"
-                    defaultValue="タスク1"
-                    required
-                />
+            {isLoading && <p className="font-semibold">読み込み中...</p>}
+            {!isLoading && error && (
+                <p className="text-error font-semibold">{error.message}</p>
+            )}
+            {!isLoading && !error && !task && (
+                <p className="text-error font-semibold">
+                    タスクが見つかりません。
+                </p>
+            )}
 
-                <div className="flex flex-col gap-4">
-                    <Button type="submit">作成</Button>
-                    <Button variant="cancel">キャンセル</Button>
-                </div>
-            </form>
+            {task && (
+                <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    className="flex flex-col gap-8"
+                >
+                    <FormField
+                        label="タイトル"
+                        id="title"
+                        type="text"
+                        placeholder="例: 買い物"
+                        disabled={isUpdating}
+                        {...register("title")}
+                    />
+
+                    {updateError && (
+                        <p className="text-error font-semibold">
+                            {updateError.message}
+                        </p>
+                    )}
+
+                    <div className="flex flex-col gap-4">
+                        <Button type="submit" disabled={isUpdating}>
+                            {isUpdating ? "更新中..." : "更新"}
+                        </Button>
+                        <Button
+                            type="button"
+                            variant="cancel"
+                            onClick={onCancel}
+                            disabled={isUpdating}
+                        >
+                            キャンセル
+                        </Button>
+                    </div>
+                </form>
+            )}
         </div>
     );
 }
