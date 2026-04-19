@@ -94,7 +94,10 @@ function AccountPage() {
                 onSubmit={handleSubmit(onSubmit)}
                 className="flex flex-col gap-8"
             >
-                <input type="hidden" {...register("id", { valueAsNumber: true })} />
+                <input
+                    type="hidden"
+                    {...register("id", { valueAsNumber: true })}
+                />
                 <div className="flex flex-col gap-4">
                     <FormField
                         label="メールアドレス"
@@ -117,7 +120,7 @@ function AccountPage() {
                     />
                 </div>
                 {(error || updateError || logoutError) && (
-                    <p className="text-error text-sm font-bold">
+                    <p className="text-error text-center text-sm font-bold">
                         {error?.message ??
                             updateError?.message ??
                             logoutError?.message}

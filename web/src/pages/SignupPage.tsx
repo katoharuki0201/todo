@@ -68,7 +68,7 @@ function SignupPage() {
                     />
                 </div>
                 {error && (
-                    <p className="text-error text-sm font-bold">
+                    <p className="text-error text-center text-sm font-bold">
                         {error.message}
                     </p>
                 )}

@@ -67,7 +67,9 @@ function EditTaskPage() {
                 }}
             />
 
-            {isLoading && <p className="font-semibold">読み込み中...</p>}
+            {isLoading && (
+                <p className="text-center font-semibold">読み込み中...</p>
+            )}
             {!isLoading && error && (
                 <p className="text-error font-semibold">{error.message}</p>
             )}

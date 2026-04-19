@@ -105,7 +105,9 @@ function HomePage() {
 
             <div className="flex flex-col gap-4">
                 <p className="font-bold">All</p>
-                {isLoading && <p className="font-semibold">読み込み中...</p>}
+                {isLoading && (
+                    <p className="text-center font-semibold">読み込み中...</p>
+                )}
                 {error && (
                     <p className="text-error font-semibold">{error.message}</p>
                 )}
@@ -123,7 +125,9 @@ function HomePage() {
                                 title={task.title}
                                 completed={task.completed}
                                 onToggle={toggleTask}
-                                onClick={() => navigate(`/tasks/${task.id}/edit`)}
+                                onClick={() =>
+                                    navigate(`/tasks/${task.id}/edit`)
+                                }
                                 disabled={isToggling}
                             />
                         ))}
