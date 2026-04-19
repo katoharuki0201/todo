@@ -78,6 +78,13 @@ function HomePage() {
     const { data, isLoading, error } = useTasks();
     const { mutate: toggleTask, isPending: isToggling } = useToggleTask();
     const tasks = data?.tasks ?? [];
+    const sortedTasks = [...tasks].sort((a, b) => {
+        if (a.completed !== b.completed) {
+            return Number(a.completed) - Number(b.completed);
+        }
+
+        return a.id - b.id;
+    });
     const completedTasks = tasks.filter((task) => task.completed).length;
 
     return (
@@ -109,7 +116,7 @@ function HomePage() {
                 )}
                 {!isLoading && !error && tasks.length > 0 && (
                     <ul className="flex flex-col gap-4">
-                        {tasks.map((task) => (
+                        {sortedTasks.map((task) => (
                             <TaskCard
                                 key={task.id}
                                 id={task.id}
